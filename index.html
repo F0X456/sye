@@ -45,7 +45,7 @@
   .score { margin-top: 10px; font-weight: bold; }
   .speak-card { border-right: 5px solid var(--accent); }
   .speak-card p { font-size: 16px; }
- 
+
   /* Dictation panel */
   .dict-dark { position: relative; background: #000; color: #f2f2f5; border-radius: 16px; padding: 22px 24px 26px; }
   .d-top { display: flex; justify-content: flex-end; color: #9a9aa6; font-size: 14px; margin-bottom: 8px; }
@@ -82,17 +82,17 @@
   <span>English Community</span>
   <button onclick="localStorage.removeItem('sye_name');location.reload()" style="padding:6px 12px;border-radius:8px;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer;font-family:inherit;">Change name</button>
 </header>
- 
+
 <nav class="units" id="unitNav"></nav>
 <nav class="tabs" id="tabNav"></nav>
 <main id="main"></main>
 <input id="dictTyper" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="display:none">
- 
+
 <script>
   // ===== Supabase (same project as the teacher and admin pages) =====
   const SB_URL = "https://atkmzjxgosdmfbglgger.supabase.co";
   const SB_KEY = "sb_publishable_o-JAvblX-VTm2ojH_Em-0w_BcIzF0Om";
- 
+
   // ===== Emoji for each word =====
   const EMOJI = {
     "Wake up early": "⏰", "Do homework": "📚", "Do sports": "⚽", "Brush your teeth": "🪥",
@@ -112,9 +112,16 @@
     "a city": "🏙️", "the countryside": "🌿", "the sea": "🌊", "an island": "🏝️", "a mountain": "⛰️",
     "a lake": "🛶", "a hill": "🌄", "a river": "🏞️", "a field": "🌾",
     "north": "🧭", "south": "🧭", "east": "🧭", "west": "🧭",
-    "the sky": "🌤️", "clouds": "☁️", "trees": "🌳", "flowers": "🌸"
+    "the sky": "🌤️", "clouds": "☁️", "trees": "🌳", "flowers": "🌸",
+    "in front of": "📍", "behind": "📍", "next to": "📍", "under": "📍", "in": "📍", "on": "📍",
+    "watch a play": "🎭", "read a newspaper": "📰", "read a book": "📚", "play cards": "🃏",
+    "listen to music": "🎧", "use the internet": "💻", "do exercise": "🧘",
+    "a balloon": "🎈", "a horn": "📯", "a party hat": "🥳", "confetti": "🎊", "masks": "🎭",
+    "an invitation": "💌", "a tablecloth": "🧺", "a dish": "🥘", "a plate": "🍽️", "a fork": "🍴",
+    "a knife": "🔪", "a cup": "🥤", "glasses": "🥂", "a napkin": "🧻", "make a cake": "🎂",
+    "buy refreshments": "🧃"
   };
- 
+
   // ===== Units =====
   const UNITS = [
     {
@@ -398,9 +405,161 @@
         { title: "A childhood holiday", lines: ["Where did you go on holiday when you were a child?"], tip: "Use: when I was a child, I went to..." },
         { title: "Talk about a happy holiday", lines: ["Place: where did you go?", "Time: when was it?", "Transportation: how did you travel?", "People: who were you with?", "Food: what did you eat?", "Activities: what did you do?"], tip: "Talk about each point, one by one." }
       ]
+    },
+    {
+      title: "Unit 5: Hobbies and Free Time",
+      sub: "Prepositions of place, hobbies, object pronouns, love / like / enjoy / hate + verb-ing",
+      vocab: [
+        { en: "in front of", group: "Prepositions of place" },
+        { en: "behind", group: "Prepositions of place" },
+        { en: "next to", group: "Prepositions of place" },
+        { en: "under", group: "Prepositions of place" },
+        { en: "in", group: "Prepositions of place" },
+        { en: "on", group: "Prepositions of place" },
+        { en: "watch a play", group: "Hobbies" },
+        { en: "read a newspaper", group: "Hobbies" },
+        { en: "read a book", group: "Hobbies" },
+        { en: "play cards", group: "Hobbies" },
+        { en: "listen to music", group: "Hobbies" },
+        { en: "use the internet", group: "Hobbies" },
+        { en: "do exercise", group: "Hobbies" },
+        { en: "watch a film", group: "Hobbies" }
+      ],
+      grammar: `
+        <div class="card">
+          <h3>Object pronouns</h3>
+          <table>
+            <tr><th>Subject</th><th>Object</th><th>Example</th></tr>
+            <tr><td>I</td><td>me</td><td>Can you help me?</td></tr>
+            <tr><td>you</td><td>you</td><td>I can help you.</td></tr>
+            <tr><td>he / she / it</td><td>him / her / it</td><td>I talk to him. She likes it.</td></tr>
+            <tr><td>we</td><td>us</td><td>The teacher explains it to us.</td></tr>
+            <tr><td>they</td><td>them</td><td>I call them every day.</td></tr>
+          </table>
+          <p class="tip">Object pronouns come after the verb or after a preposition (to, with, for).</p>
+        </div>
+        <div class="card">
+          <h3>Love / like / enjoy / hate + verb-ing</h3>
+          <p>I love reading. / She enjoys cooking. / They like playing cards.</p>
+          <p>I don't like waiting. / He hates getting up early.</p>
+          <p class="tip">After these verbs, use the verb with ing.</p>
+        </div>
+      `,
+      exercises: [
+        { type: "choose", q: "I talk to Ahmed every day. I talk to ___.", options: ["him", "he"], answer: "him" },
+        { type: "fill", q: "They helped ___ (we) with the work.", answer: ["us"] },
+        { type: "choose", q: "Can you help ___?", options: ["me", "I"], answer: "me" },
+        { type: "fill", q: "She likes ___ (watch) films.", answer: ["watching"] },
+        { type: "fill", q: "He hates ___ (wait) for the bus.", answer: ["waiting"] },
+        { type: "choose", q: "The teacher explains the lesson to ___.", options: ["us", "we"], answer: "us" },
+        { type: "fill", q: "I enjoy ___ (play) cards with my friends.", answer: ["playing"] },
+        { type: "choose", q: "The book is ___ the table.", options: ["on", "in"], answer: "on" },
+        { type: "choose", q: "The cat is ___ the box.", options: ["in", "on"], answer: "in" },
+        { type: "fill", q: "The bank is ___ the cinema. (next to)", answer: ["next to"] }
+      ],
+      speaking: [
+        { title: "Activities you love and hate", lines: ["I love listening to music. Why? It makes me relax.", "I hate waiting in the queue. Why? It is boring."], tip: "Talk about 5 things you love and 5 things you hate, and say why." },
+        { title: "Everyday life", lines: ["Who makes you laugh? What makes you happy?", "Who usually helps you when you have a problem?", "What do you usually do in the evening: read, watch TV, or use the internet?"], tip: "Answer in full sentences." },
+        { title: "Free time and entertainment", lines: ["Do you prefer listening to music or watching films?", "What do you do on weekends?", "What is your favourite film?", "Do you play cards? What games do you like to play?", "How many hours a day do you use the internet?"], tip: "Ask your partner the same questions." },
+        { title: "Friends and parties", lines: ["Do your friends invite you to parties? Do you usually join them?", "What activity do you do with your friends?", "Do you watch films at home or at the cinema?"], tip: "Give a reason for your answer." }
+      ]
+    },
+    {
+      title: "Unit 6: Party Time",
+      sub: "Party vocabulary, be going to (plans and future): positive, negative, questions",
+      vocab: [
+        { en: "a balloon", group: "Party items" },
+        { en: "a horn", group: "Party items" },
+        { en: "a party hat", group: "Party items" },
+        { en: "confetti", group: "Party items" },
+        { en: "masks", group: "Party items" },
+        { en: "an invitation", group: "Party items" },
+        { en: "a tablecloth", group: "Party items" },
+        { en: "a dish", group: "Party items" },
+        { en: "a plate", group: "Party items" },
+        { en: "a fork", group: "Party items" },
+        { en: "a knife", group: "Party items" },
+        { en: "a cup", group: "Party items" },
+        { en: "glasses", group: "Party items" },
+        { en: "a napkin", group: "Party items" },
+        { en: "make a cake", group: "Party actions" },
+        { en: "buy refreshments", group: "Party actions" }
+      ],
+      grammar: `
+        <div class="card">
+          <h3>Be going to: plans</h3>
+          <p>We use <b>be going to</b> for plans we already decided.</p>
+          <table>
+            <tr><th>Type</th><th>Pattern</th><th>Example</th></tr>
+            <tr><td>Positive</td><td>Subject + am / is / are + going to + base verb</td><td>I am going to visit my parents. She is going to come.</td></tr>
+            <tr><td>Negative</td><td>Subject + am / is / are + not + going to + base verb</td><td>They aren't going to play football.</td></tr>
+            <tr><td>Yes / No question</td><td>Am / Is / Are + subject + going to + base verb?</td><td>Are you going to study? Yes, I am.</td></tr>
+            <tr><td>Wh- question</td><td>Wh-word + am / is / are + subject + going to + base verb?</td><td>Where are you going to have the party?</td></tr>
+          </table>
+        </div>
+      `,
+      exercises: [
+        { type: "fill", q: "She is going to ___ (come) to the party.", answer: ["come"] },
+        { type: "choose", q: "We ___ going to play tomorrow.", options: ["are", "is"], answer: "are" },
+        { type: "fill", q: "They ___ (not / cycle) tomorrow. (are not going to)", answer: ["aren't going to cycle", "are not going to cycle"] },
+        { type: "choose", q: "___ you going to study tonight?", options: ["Are", "Is"], answer: "Are" },
+        { type: "fill", q: "Where is she going to ___ (work)?", answer: ["work"] },
+        { type: "choose", q: "He ___ going to be at the party.", options: ["is", "are"], answer: "is" },
+        { type: "fill", q: "It ___ going to rain tomorrow.", answer: ["is"] },
+        { type: "fill", q: "I am going to ___ (buy) a cake.", answer: ["buy"] },
+        { type: "choose", q: "What ___ we going to eat?", options: ["are", "is"], answer: "are" },
+        { type: "fill", q: "Are they going to bring gifts? - Yes, they ___.", answer: ["are"] }
+      ],
+      speaking: [
+        { title: "Imagine you are going to have a party", lines: ["When are you going to have the party?", "Where are you going to have the party?", "What time is the party going to start?", "Who are you going to invite?"], tip: "Use be going to for each answer." },
+        { title: "Party details", lines: ["What decorations are you going to buy?", "What food and drink are you going to serve?", "Where are you going to buy the food and drink?", "What kind of music are you going to play?"], tip: "Talk about the plans, one by one." },
+        { title: "Your last party", lines: ["What did they do there?", "Were there any activities?", "Was there any food?", "What music did you hear?", "Did you dance?"], tip: "Use the past simple for the last party." },
+        { title: "Your plans for next year", lines: ["Talk about your plans for the next year."], tip: "Use be going to: I am going to..." }
+      ]
+    },
+    {
+      title: "Unit 7: Revision",
+      sub: "Review: present simple, past simple, questions, and speaking practice",
+      vocab: [],
+      grammar: `
+        <div class="card">
+          <h3>Present simple</h3>
+          <table>
+            <tr><th>Subject</th><th>Positive</th><th>Negative</th><th>Question</th></tr>
+            <tr><td>I / you / we / they</td><td>I work.</td><td>I don't work.</td><td>Do you work?</td></tr>
+            <tr><td>he / she / it</td><td>He works.</td><td>He doesn't work.</td><td>Does he work?</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Past simple</h3>
+          <table>
+            <tr><th>Positive</th><th>Negative</th><th>Question</th></tr>
+            <tr><td>I worked yesterday. / I went to school.</td><td>I didn't work. / I didn't go.</td><td>Did you go? / When did you go?</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Was / were</h3>
+          <p>I was tired. / They were happy. / He wasn't angry. / Were you a doctor?</p>
+        </div>
+      `,
+      exercises: [
+        { type: "fill", q: "Yesterday I ___ (go) to the market.", answer: ["went"] },
+        { type: "choose", q: "She ___ tea every morning.", options: ["drink", "drinks"], answer: "drinks" },
+        { type: "fill", q: "He ___ (not / work) on Sunday.", answer: ["doesn't work"] },
+        { type: "choose", q: "___ you go to school by bus when you were a child?", options: ["Did", "Do"], answer: "Did" },
+        { type: "fill", q: "The students ___ (be) tired last night.", answer: ["were"] },
+        { type: "fill", q: "Where ___ you ___ (spend) your free time?", answer: ["do spend"] }
+      ],
+      speaking: [
+        { title: "Your habits", lines: ["Talk about your good and bad habits.", "Talk about someone's good and bad habits: father, mother, sister, brother."], tip: "Use the present simple." },
+        { title: "Housework", lines: ["What housework do you do at home?", "What housework do your mum, dad, sister, and brother do at home?"], tip: "Use do / does." },
+        { title: "Dates", lines: ["When is your birthday?", "When is your mother's birthday?", "When is your friend's birthday?"], tip: "Say the date: the twenty-fourth of October, nineteen ninety-five." },
+        { title: "Your childhood and a bad day", lines: ["What did you do when you were a child?", "Talk about a bad day: When? Where? What?"], tip: "Use the past simple." },
+        { title: "Free time", lines: ["What do you do in your free time?", "Where do you spend your free time?", "Who do you spend your free time with?"], tip: "Use the present simple." }
+      ]
     }
   ];
- 
+
   // ===== Dictation sentences (all units together, in order) =====
   const DICTATION = [
     [
@@ -531,12 +690,36 @@
       "Where did you go on holiday when you were a child?",
       "Look at the clouds in the sky, because it is going to rain this afternoon.",
       "My cousin lives in the north, and she often swims in the river near her house."
+    ],
+    [
+      "There is a bank next to the post office, in front of the big library.",
+      "I enjoy reading the newspaper, and my brother loves watching plays with us.",
+      "She hates waiting for the bus, so she usually walks to school with them.",
+      "Can you help me with my homework? I can explain it to you tomorrow.",
+      "Many people use the internet at night, but I prefer reading a book under the lamp.",
+      "Our teacher listens to us carefully, and she always gives them good advice."
+    ],
+    [
+      "We are going to have a party next Friday at my house, with balloons and music.",
+      "She is going to invite all her friends, and they are going to bring gifts.",
+      "Are you going to make a cake for the party? Yes, I am, and I am going to bake it tonight.",
+      "They aren't going to buy any refreshments, because the shops are closed on Friday.",
+      "Is he going to wear a party hat? No, he isn't; he is going to wear glasses.",
+      "What time is the party going to start, and where are we going to sit?"
+    ],
+    [
+      "Yesterday I went to the market, but I didn't buy any fruit.",
+      "Every morning she drinks tea and reads the news on her phone.",
+      "Did you go to school by bus when you were a child?",
+      "He was tired after work, so he went to bed early last night.",
+      "The students weren't ready for the test, but they studied hard all week.",
+      "Where do you usually spend your free time with your friends?"
     ]
   ];
- 
+
   let ALL_DICT = DICTATION.flat();
   let myMessages = [];
- 
+
   // ===== State =====
   let unitIndex = 0;
   let tabName = "words";
@@ -547,7 +730,7 @@
     { id: "speaking", label: "Speaking" },
     { id: "dictation", label: "Dictation" }
   ];
- 
+
   let dictIdx = 0;
   let dictVisible = false;
   let dPos = 0;
@@ -557,7 +740,7 @@
   let dKey = null;
   let dictStats = {};
   let studentName = localStorage.getItem("sye_name") || "";
- 
+
   // ===== Voice =====
   let cachedVoice = null;
   function getVoice() {
@@ -574,11 +757,11 @@
   if ("speechSynthesis" in window) {
     speechSynthesis.onvoiceschanged = () => { cachedVoice = null; };
   }
- 
+
   function cleanForSpeech(t) {
     return t.replace(/\(s\)/g, "s").replace(/\//g, " or ").replace(/[()]/g, "").replace(/\s+/g, " ").trim();
   }
- 
+
   function speak(text) {
     if (!("speechSynthesis" in window)) return;
     speechSynthesis.cancel();
@@ -590,7 +773,7 @@
     u.pitch = 1;
     speechSynthesis.speak(u);
   }
- 
+
   // ===== Supabase =====
   async function sbFetch(path, opts = {}) {
     try {
@@ -609,7 +792,7 @@
       return null;
     }
   }
- 
+
   // Extra sentences and words added by the admin
   // Format: fill | question | answer1 ; answer2
   //         choose | question | option1 ; option2 | correct option
@@ -622,7 +805,7 @@
       return { type: "fill", q: p[1] || "", answer: (p[2] || "").split(";").map(s => s.trim()).filter(Boolean) };
     }).filter(e => e.q);
   }
- 
+
   // Format: title | line one ; line two | tip
   function parseSpeaking(text) {
     return text.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
@@ -630,13 +813,13 @@
       return { title: p[0] || "", lines: (p[1] || "").split(";").map(s => s.trim()).filter(Boolean), tip: p[2] || "" };
     });
   }
- 
+
   // One line per paragraph
   function formatGrammar(text) {
     const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
     return '<div class="card">' + lines.map(l => '<p>' + escapeText(l) + '</p>').join("") + '</div>';
   }
- 
+
   async function loadExtras() {
     // Units created by the admin (they come after the built-in units, in order)
     const units = await sbFetch("units?select=*&order=unit_no.asc");
@@ -663,14 +846,14 @@
       });
     }
   }
- 
+
   // Messages sent by the admin to this student or to everyone
   async function loadMessages() {
     if (!studentName) return;
     const rows = await sbFetch("messages?select=*&or=(to_name.eq." + encodeURIComponent(studentName) + ",to_name.eq.all)&order=created_at.desc&limit=20");
     myMessages = rows || [];
   }
- 
+
   // Create a row for the student in the database if they are new
   async function ensureStudentRow() {
     const rows = await sbFetch("progress?name=eq." + encodeURIComponent(studentName) + "&select=name");
@@ -682,7 +865,7 @@
       });
     }
   }
- 
+
   async function loadDict() {
     if (!studentName) return;
     await ensureStudentRow();
@@ -692,7 +875,7 @@
       dictStats = rows[0].stats || {};
     }
   }
- 
+
   let saveTimer = null;
   function saveDict() {
     if (!studentName) return;
@@ -705,7 +888,7 @@
       });
     }, 300);
   }
- 
+
   function statOf(i) {
     if (!dictStats[i]) dictStats[i] = { c: 0, w: 0 };
     return dictStats[i];
@@ -714,7 +897,7 @@
     return Object.keys(dictStats).filter(k => /^\d+$/.test(k)).map(k => dictStats[k])
       .reduce((a, s) => ({ c: a.c + (s.c || 0), w: a.w + (s.w || 0) }), { c: 0, w: 0 });
   }
- 
+
   // ===== Navigation =====
   function renderNav() {
     if (!studentName) {
@@ -737,7 +920,7 @@
       renderAll();
     });
   }
- 
+
   // ===== Words =====
   function renderWords(u) {
     const groups = [...new Set(u.vocab.map(v => v.group))];
@@ -753,7 +936,7 @@
         </div>
       </div>`).join("");
   }
- 
+
   // ===== Exercises =====
   function renderExercises(u) {
     return `
@@ -776,7 +959,7 @@
         <div class="score" id="scoreBox"></div>
       </div>`;
   }
- 
+
   function wireExercises(u) {
     const picked = {};
     document.querySelectorAll("#exCard .ex").forEach(box => {
@@ -817,7 +1000,7 @@
       saveDict();
     };
   }
- 
+
   // ===== Speaking =====
   function renderSpeaking(u) {
     return u.speaking.map(s => `
@@ -827,7 +1010,7 @@
         <p class="tip">${s.tip}</p>
       </div>`).join("");
   }
- 
+
   // ===== Dictation =====
   function dTarget() { return ALL_DICT[dictIdx]; }
   function isPunctD(ch) { return !/[A-Za-z ]/.test(ch); }
@@ -851,7 +1034,7 @@
     while (p > 0 && isPunctD(t[p])) p--;
     dPos = Math.max(0, p);
   }
- 
+
   // Speak only the word at the cursor
   function speakWordAt(p) {
     const t = dTarget();
@@ -862,7 +1045,7 @@
     const word = t.slice(s, e).replace(/[^A-Za-z']/g, "");
     if (word) speak(word);
   }
- 
+
   function renderDictSentence() {
     const t = dTarget();
     const el = document.getElementById("dictSentence");
@@ -895,7 +1078,7 @@
     }
     el.innerHTML = html;
   }
- 
+
   function unitOfSentence(i) {
     let acc = 0;
     for (let u = 0; u < DICTATION.length; u++) {
@@ -904,7 +1087,7 @@
     }
     return "extra";
   }
- 
+
   function renderDictationShell() {
     const total = ALL_DICT.length;
     if (dictIdx >= total) {
@@ -937,7 +1120,7 @@
       '<div class="d-hint">Tap the sentence and start typing. Punctuation is added for you. Wrong letters are not typed.</div>' +
     '</div>';
   }
- 
+
   function wireDictation() {
     const rb = document.getElementById("dictRestart");
     if (rb) {
@@ -951,7 +1134,7 @@
     typer.style.width = "1px";
     typer.style.height = "1px";
     typer.style.pointerEvents = "none";
- 
+
     const key = dictIdx;
     if (dKey !== key) {
       dKey = key;
@@ -967,19 +1150,19 @@
     renderDictSentence();
     document.getElementById("dictSentence").onclick = () => typer.focus();
     typer.focus();
- 
+
     typer.oninput = e => {
       const raw = typer.value;
       typer.value = "";
       if (dLocked) return;
- 
+
       if (e.inputType && e.inputType.startsWith("delete")) {
         backspaceD();
         dFlash = -1;
         renderDictSentence();
         return;
       }
- 
+
       let wrong = false;
       for (const ch of raw) {
         if (typeCharD(ch)) {
@@ -993,7 +1176,7 @@
         }
       }
       saveDict();
- 
+
       if (wrong) {
         speakWordAt(dPos);
         dFlash = dPos;
@@ -1001,7 +1184,7 @@
         dFlashTimer = setTimeout(() => { dFlash = -1; renderDictSentence(); }, 350);
       }
       renderDictSentence();
- 
+
       if (dPos >= dTarget().length) {
         dLocked = true;
         const fb = document.getElementById("dictFb");
@@ -1012,7 +1195,7 @@
         setTimeout(() => { dictIdx++; saveDict(); renderAll(); }, 700);
       }
     };
- 
+
     typer.onkeydown = e => {
       if (e.key === "Backspace") {
         e.preventDefault();
@@ -1021,7 +1204,7 @@
         renderDictSentence();
       }
     };
- 
+
     document.getElementById("dictPrev").onclick = () => {
       if (dictIdx > 0) { dictIdx--; saveDict(); renderAll(); }
     };
@@ -1046,14 +1229,14 @@
       renderAll();
     };
   }
- 
+
   // Shift replays the dictation sentence
   document.addEventListener("keydown", e => {
     if (e.key === "Shift" && !e.repeat && tabName === "dictation" && studentName && dictIdx < ALL_DICT.length) {
       speak(dTarget());
     }
   });
- 
+
   // ===== Name screen =====
   function renderNameScreen() {
     document.getElementById("main").innerHTML =
@@ -1074,11 +1257,11 @@
       renderAll();
     };
   }
- 
+
   function escapeText(s) {
     return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
- 
+
   // Hidden messages are remembered on this device
   function getDismissed() {
     try { return JSON.parse(localStorage.getItem("sye_dismissed") || "[]"); } catch (e) { return []; }
@@ -1088,7 +1271,7 @@
     if (!d.includes(id)) d.push(id);
     localStorage.setItem("sye_dismissed", JSON.stringify(d));
   }
- 
+
   function renderMessagesCard() {
     const dismissed = getDismissed();
     const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
@@ -1106,28 +1289,28 @@
         </div>`).join("") +
       '</div>';
   }
- 
+
   // ===== Render =====
   function renderAll() {
     renderNav();
     if (!studentName) { renderNameScreen(); return; }
- 
+
     const u = UNITS[unitIndex];
     const main = document.getElementById("main");
     let body = "";
- 
+
     if (tabName === "words") body = renderWords(u);
     else if (tabName === "grammar") body = u.grammar;
     else if (tabName === "exercises") body = renderExercises(u);
     else if (tabName === "speaking") body = renderSpeaking(u);
     else if (tabName === "dictation") body = renderDictationShell();
- 
+
     const header = tabName === "dictation"
       ? '<div class="unit-title">Dictation: all units</div><p class="unit-sub">111 sentences from Unit 1, Unit 2 and Unit 3</p>'
       : '<div class="unit-title">' + u.title + '</div><p class="unit-sub">' + u.sub + '</p>';
- 
+
     main.innerHTML = renderMessagesCard() + header + body;
- 
+
     main.querySelectorAll(".speak[data-say]").forEach(b => b.onclick = () => speak(b.dataset.say));
     main.querySelectorAll("[data-dismiss]").forEach(b => b.onclick = () => {
       dismissMessage(Number(b.dataset.dismiss));
@@ -1136,7 +1319,7 @@
     if (tabName === "exercises") wireExercises(u);
     if (tabName === "dictation") wireDictation();
   }
- 
+
   // ===== Start =====
   async function boot() {
     await loadExtras();
@@ -1146,7 +1329,7 @@
       tabName = "dictation";
     }
     renderAll();
- 
+
     // كل دقيقة يشوف إذا فيه رسالة جديدة
     setInterval(async () => {
       if (!studentName) return;
@@ -1160,4 +1343,3 @@
 </script>
 </body>
 </html>
- 
