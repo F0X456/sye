@@ -1976,7 +1976,7 @@
     renderPracticeUI();
   }
 
-  function renderPracticeUI() {
+  function renderPracticeUIOld() {
     const el = document.getElementById("ytPracticeUI");
     if (!el || !ytPractice) return;
     const segs = ytPractice.segs;
@@ -2001,6 +2001,53 @@
     el.querySelectorAll("[data-word]").forEach(b => b.onclick = () => {
       speak(words[Number(b.dataset.word)].replace(/[^A-Za-z']/g, ""));
     });
+    document.getElementById("ytReplay").onclick = replaySeg;
+    document.getElementById("ytPrev").onclick = () => { if (ytPractice.idx > 0) playSeg(ytPractice.idx - 1); };
+    document.getElementById("ytSkip").onclick = () => playSeg(ytPractice.idx + 1);
+    const inp = document.getElementById("ytTyper");
+    inp.oninput = e => onTyping(e.target.value);
+    inp.focus();
+    inp.setSelectionRange(inp.value.length, inp.value.length);
+  }
+
+  // Hidden by default: each letter is a dash. The button shows or hides the sentence text.
+  let ytShowText = false;
+
+  function renderPracticeUI() {
+    const el = document.getElementById("ytPracticeUI");
+    if (!el || !ytPractice) return;
+    const segs = ytPractice.segs;
+    const seg = segs[ytPractice.idx];
+    if (!seg) {
+      el.innerHTML = '<p style="color:#4cc38a">✓ You finished this video.</p>';
+      return;
+    }
+    const words = seg.text.split(" ");
+    const status = ytSegDone ? "✓ Correct" : (ytWaiting ? "Finish the sentence to continue" : "Listen and type");
+
+    const body = ytShowText
+      ? words.map((w, i) => `<button class="d-pill" data-word="${i}" style="font-size:17px;padding:6px 10px">${escapeText(w)}</button>`).join(" ")
+      : words.map(w => `<span style="display:inline-block;margin:0 10px 10px 0">` +
+          w.split("").map(c => /[A-Za-z]/.test(c)
+            ? '<span style="display:inline-block;width:.6em;height:3px;margin:0 2px;vertical-align:middle;background:#3a3a44;border-radius:2px"></span>'
+            : `<span style="color:#666">${escapeText(c)}</span>`).join("") +
+        `</span>`).join("");
+
+    el.innerHTML = `
+      <div class="d-stats"><span>Sentence ${ytPractice.idx + 1} of ${segs.length}</span><span>${status}</span></div>
+      <div style="line-height:2.2;margin:10px 0 14px;word-wrap:break-word">${body}</div>
+      <input id="ytTyper" class="name-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type the sentence" value="${escapeText(ytPractice.typed)}">
+      <div class="d-controls" style="margin-top:10px">
+        <button class="d-pill" id="ytToggleText">${ytShowText ? "Hide text" : "Show text"}</button>
+        <button class="d-pill" id="ytReplay">↻ Replay sentence</button>
+        <button class="d-pill" id="ytPrev">← Previous</button>
+        <button class="d-pill" id="ytSkip">Skip →</button>
+      </div>`;
+
+    el.querySelectorAll("[data-word]").forEach(b => b.onclick = () => {
+      speak(words[Number(b.dataset.word)].replace(/[^A-Za-z']/g, ""));
+    });
+    document.getElementById("ytToggleText").onclick = () => { ytShowText = !ytShowText; renderPracticeUI(); };
     document.getElementById("ytReplay").onclick = replaySeg;
     document.getElementById("ytPrev").onclick = () => { if (ytPractice.idx > 0) playSeg(ytPractice.idx - 1); };
     document.getElementById("ytSkip").onclick = () => playSeg(ytPractice.idx + 1);
