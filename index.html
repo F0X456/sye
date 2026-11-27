@@ -129,7 +129,19 @@
     "suitcase": "🧳", "tennis racket": "🎾", "umbrella": "☂️", "necklace": "📿", "phone charger": "🔌",
     "gloves": "🧤", "wallet": "👛", "earrings": "💎", "scarf": "🧣", "sweater": "🧶", "handbag": "👜",
     "driving licence": "🪪", "cap": "🧢", "purse": "👝", "hairbrush": "💇", "make-up": "💄", "notebook": "📓",
-    "shop": "🏪", "market": "🛒", "supermarket": "🛒"
+    "shop": "🏪", "market": "🛒", "supermarket": "🛒",
+    "wake up": "⏰", "make my bed": "🛏️", "have breakfast": "🍳", "go to school": "🏫",
+    "do my homework": "📚", "play tennis": "🎾", "listen to the teacher": "👂", "walk to school": "🚶",
+    "go online": "🌐", "watch TV / sport on TV": "📺", "meet friends": "🤝", "go for a bike ride": "🚴",
+    "go for coffee": "☕", "do sport": "🏅", "visit a museum": "🏛️", "read books / a newspaper": "📰",
+    "draw pictures / take a photograph": "🎨", "cook food / dinner": "🍲", "play with our children": "🧸",
+    "go for a run": "🏃", "go windsurfing": "🏄", "go fishing": "🎣", "play hide-and-seek": "🙈",
+    "fly a kite": "🪁", "jump rope": "🪢", "always": "🔁", "usually": "🔁", "often": "🔁",
+    "sometimes": "🔁", "rarely": "🔁", "never": "🔁",
+    "post office": "📮", "theatre": "🎭", "factory": "🏭", "swimming pool": "🏊", "cinema": "🎬",
+    "bank": "🏦", "train station": "🚉", "shoe shop": "👟", "bookshop": "📚", "dentist's": "🦷",
+    "garage": "🔧", "pet shop": "🐾", "greengrocer's": "🥬", "music shop": "🎵", "stadium": "🏟️",
+    "park": "🌳", "office": "🏢", "castle": "🏰", "sports centre": "🏋️"
   };
 
   // ===== YouTube shortcuts (not stored in the database) =====
@@ -814,6 +826,155 @@
         { title: "Special objects", lines: ["Think of 3 special objects you have.", "Write 2 adjectives to describe them.", "Explain why they are special."], tip: "Example: My watch is old and important because my father gave it to me." },
         { title: "At the shop", lines: ["Is it a shop, a market, or a supermarket?", "What can you see in detail?", "Guess the prices of the things.", "Do you want to buy anything here?", "Are the objects new or old?"], tip: "Use this / that / these / those." }
       ]
+    },
+    {
+      title: "Unit 11: Daily Routines",
+      sub: "Everyday activities, free time, present simple routine, adverbs of frequency",
+      vocab: [
+        { en: "wake up", group: "Daily routine" },
+        { en: "make my bed", group: "Daily routine" },
+        { en: "have breakfast", group: "Daily routine" },
+        { en: "go to school", group: "Daily routine" },
+        { en: "do my homework", group: "Daily routine" },
+        { en: "play tennis", group: "Daily routine" },
+        { en: "listen to the teacher", group: "Daily routine" },
+        { en: "walk to school", group: "Daily routine" },
+        { en: "go online", group: "Free time" },
+        { en: "watch TV / sport on TV", group: "Free time" },
+        { en: "meet friends", group: "Free time" },
+        { en: "go for a bike ride", group: "Free time" },
+        { en: "go for coffee", group: "Free time" },
+        { en: "do sport", group: "Free time" },
+        { en: "visit a museum", group: "Free time" },
+        { en: "read books / a newspaper", group: "Free time" },
+        { en: "draw pictures / take a photograph", group: "Free time" },
+        { en: "cook food / dinner", group: "Free time" },
+        { en: "play with our children", group: "Free time" },
+        { en: "go for a run", group: "Free time" },
+        { en: "go windsurfing", group: "Free time" },
+        { en: "go fishing", group: "Free time" },
+        { en: "play hide-and-seek", group: "Free time" },
+        { en: "fly a kite", group: "Free time" },
+        { en: "jump rope", group: "Free time" },
+        { en: "always", group: "Adverbs of frequency" },
+        { en: "usually", group: "Adverbs of frequency" },
+        { en: "often", group: "Adverbs of frequency" },
+        { en: "sometimes", group: "Adverbs of frequency" },
+        { en: "rarely", group: "Adverbs of frequency" },
+        { en: "never", group: "Adverbs of frequency" }
+      ],
+      grammar: `
+        <div class="card">
+          <h3>Adverbs of frequency</h3>
+          <table>
+            <tr><th>Adverb</th><th>How often</th><th>Example</th></tr>
+            <tr><td>always</td><td>100%</td><td>I always go for a walk.</td></tr>
+            <tr><td>usually</td><td>90%</td><td>I usually have breakfast at 7.</td></tr>
+            <tr><td>often</td><td>70%</td><td>I often watch funny videos.</td></tr>
+            <tr><td>sometimes</td><td>50%</td><td>I sometimes meet my friends.</td></tr>
+            <tr><td>rarely</td><td>10%</td><td>I rarely sleep late.</td></tr>
+            <tr><td>never</td><td>0%</td><td>She never drinks coffee.</td></tr>
+          </table>
+          <p class="tip">The adverb goes before the main verb: I always play tennis. With am / is / are, it goes after: I am always late.</p>
+        </div>
+        <div class="card">
+          <h3>Present simple routine</h3>
+          <p>I wake up at 6:30. My sister wakes up at 7:00. She doesn't like eating early.</p>
+          <p class="tip">he / she / it: add s to the verb. Negative: doesn't + base verb.</p>
+        </div>
+      `,
+      exercises: [
+        { type: "choose", q: "I ___ have breakfast with my family. (always / never)", options: ["always", "never"], answer: "always" },
+        { type: "fill", q: "My sister ___ (wake up) at 7:00.", answer: ["wakes up"] },
+        { type: "choose", q: "She ___ drinks coffee at night. (usually / never)", options: ["usually", "never"], answer: "never" },
+        { type: "fill", q: "He ___ (not / like) eating early.", answer: ["doesn't like"] },
+        { type: "choose", q: "We ___ go for a bike ride on Fridays. (often / rarely)", options: ["often", "rarely"], answer: "often" },
+        { type: "fill", q: "Anna ___ (study) Science at school.", answer: ["studies"] },
+        { type: "choose", q: "I am ___ late for school. (never / always)", options: ["never", "always"], answer: "never" },
+        { type: "fill", q: "They ___ (go) online every day.", answer: ["go"] },
+        { type: "choose", q: "My father ___ watches the news in the evening. (sometimes)", options: ["sometimes", "sometime"], answer: "sometimes" },
+        { type: "fill", q: "Tom ___ (play) tennis with his friends.", answer: ["plays"] }
+      ],
+      speaking: [
+        { title: "Your daily routine", lines: ["What time do you wake up?", "What do you do before school or work?", "What do you do after school or work?", "What do you do in the evening?"], tip: "Use the present simple and adverbs of frequency." },
+        { title: "Someone's daily routine", lines: ["Talk about your father, mother, sister, or brother.", "Say 10 sentences. Use: because, so, but."], tip: "Example: My father wakes up early, so he has time for breakfast." },
+        { title: "Interview your partner", lines: ["Do you have much free time in the morning, evening, or afternoon?", "What do you do in your free time?", "What new activity would you like to try?", "Do you usually plan your free time or do you just relax?", "What is one of your favourite TV or YouTube shows?", "How do people in your family spend their time?", "What is your hobby? Can you make money from it? How many hours a week do you spend on it?"], tip: "Ask all 7 questions and write the answers." }
+      ]
+    },
+    {
+      title: "Unit 12: Questions and Places in a City",
+      sub: "Present simple questions, there is / there are, some and any, places in a city",
+      vocab: [
+        { en: "supermarket", group: "Places in a city" },
+        { en: "library", group: "Places in a city" },
+        { en: "petrol station", group: "Places in a city" },
+        { en: "mall", group: "Places in a city" },
+        { en: "hotel", group: "Places in a city" },
+        { en: "butcher's", group: "Places in a city" },
+        { en: "police station", group: "Places in a city" },
+        { en: "café", group: "Places in a city" },
+        { en: "restaurant", group: "Places in a city" },
+        { en: "church", group: "Places in a city" },
+        { en: "mosque", group: "Places in a city" },
+        { en: "hospital", group: "Places in a city" },
+        { en: "school", group: "Places in a city" },
+        { en: "baker's", group: "Places in a city" },
+        { en: "car park", group: "Places in a city" },
+        { en: "post office", group: "Places in a city" },
+        { en: "theatre", group: "Places in a city" },
+        { en: "museum", group: "Places in a city" },
+        { en: "factory", group: "Places in a city" },
+        { en: "swimming pool", group: "Places in a city" },
+        { en: "cinema", group: "Places in a city" },
+        { en: "bank", group: "Places in a city" },
+        { en: "train station", group: "Places in a city" },
+        { en: "shoe shop", group: "Places in a city" },
+        { en: "bookshop", group: "Places in a city" },
+        { en: "dentist's", group: "Places in a city" },
+        { en: "garage", group: "Places in a city" },
+        { en: "pet shop", group: "Places in a city" },
+        { en: "greengrocer's", group: "Places in a city" },
+        { en: "music shop", group: "Places in a city" }
+      ],
+      grammar: `
+        <div class="card">
+          <h3>There is / there are</h3>
+          <table>
+            <tr><th>Type</th><th>Singular</th><th>Plural</th></tr>
+            <tr><td>Positive</td><td>There is a school.</td><td>There are two hospitals.</td></tr>
+            <tr><td>Negative</td><td>There isn't a stadium.</td><td>There aren't any offices.</td></tr>
+            <tr><td>Question</td><td>Is there a school?</td><td>Are there any hospitals?</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Some and any</h3>
+          <p>Use <b>some</b> in positive sentences: There are some restaurants.</p>
+          <p>Use <b>any</b> in negative sentences and questions: There aren't any parks. Are there any parks?</p>
+          <p class="tip">Use a lot of with both countable and uncountable nouns: a lot of shops.</p>
+        </div>
+        <div class="card">
+          <h3>Present simple questions</h3>
+          <p>Do / Does + subject + base verb?</p>
+          <p>Do you go out every week? Where do you usually go? Does your brother go to university?</p>
+        </div>
+      `,
+      exercises: [
+        { type: "choose", q: "___ a hospital near the station.", options: ["There is", "There are"], answer: "There is" },
+        { type: "choose", q: "There ___ a lot of shops in my city.", options: ["is", "are"], answer: "are" },
+        { type: "fill", q: "Is there ___ museum in your city? (a / an / any)", answer: ["a", "an"] },
+        { type: "choose", q: "Are there ___ hospitals in your city?", options: ["any", "some"], answer: "any" },
+        { type: "choose", q: "There are ___ restaurants next to the church.", options: ["some", "any"], answer: "some" },
+        { type: "fill", q: "There ___ any parks here. (negative: are)", answer: ["aren't"] },
+        { type: "choose", q: "___ you go to the library every week?", options: ["Do", "Does"], answer: "Do" },
+        { type: "fill", q: "Where ___ your brother ___ (go) on Fridays?", answer: ["does go"] },
+        { type: "choose", q: "There ___ a big mall in the centre of town.", options: ["is", "are"], answer: "is" },
+        { type: "fill", q: "There isn't ___ stadium in my town. (a / any)", answer: ["a", "any"] }
+      ],
+      speaking: [
+        { title: "Your city", lines: ["What city do you live in?", "What places are there in your city? Use: there is / there are.", "Is there a school in your city?", "Are there any hospitals in your city?"], tip: "Ask each other." },
+        { title: "Places you go", lines: ["Do you go out every week?", "Where do you usually go?", "Who do you usually go with?"], tip: "Use do / does in your questions." },
+        { title: "Find someone who...", lines: ["...plays football.", "...speaks Spanish.", "...plays the guitar.", "...speaks two languages.", "...drinks coffee in the morning.", "...reads books."], tip: "Ask: Do you...? Does your friend...? Write down the answers: name, where, when, what." }
+      ]
     }
   ];
 
@@ -995,6 +1156,22 @@
       "She has got a driving licence, but she doesn't have a car yet.",
       "This umbrella is mine, and that wallet belongs to my brother.",
       "We have got a big family, and we have got many uncles, aunts, and cousins."
+    ],
+    [
+      "I always wake up early, and I usually have breakfast with my family at seven.",
+      "My sister rarely watches TV in the morning, but she often reads books at night.",
+      "Do you go online every day, or only at the weekend?",
+      "He never drinks coffee, but he sometimes meets his friends for a cup of tea.",
+      "After school, we go for a bike ride, and then we cook dinner together.",
+      "She plays tennis on Fridays, and she visits a museum every month."
+    ],
+    [
+      "There is a big mall and a library in the centre of my city.",
+      "There are a lot of shops near my house, but there isn't a stadium.",
+      "Is there a hospital near the train station? Yes, there is a good one.",
+      "Are there any parks in your town? No, there aren't any parks here.",
+      "There are some restaurants and a church next to the police station.",
+      "Do you go to the supermarket every week, or do you shop at the baker's?"
     ]
   ];
 
