@@ -119,8 +119,29 @@
     "a balloon": "🎈", "a horn": "📯", "a party hat": "🥳", "confetti": "🎊", "masks": "🎭",
     "an invitation": "💌", "a tablecloth": "🧺", "a dish": "🥘", "a plate": "🍽️", "a fork": "🍴",
     "a knife": "🔪", "a cup": "🥤", "glasses": "🥂", "a napkin": "🧻", "make a cake": "🎂",
-    "buy refreshments": "🧃"
+    "buy refreshments": "🧃",
+    "grandparents": "👴", "parents": "👨‍👩‍👧", "siblings": "👫", "nephew": "👦", "niece": "👧",
+    "uncle": "👨", "aunt": "👩", "cousin": "👥", "single": "🧍", "married": "💍", "divorced": "📄",
+    "hair": "💇", "watch": "⌚", "glasses": "👓", "dress": "👗", "bracelet": "📿",
+    "sweatshirt": "👕", "hands": "🙌", "face mask": "😷",
+    "laptop": "💻", "sunglasses": "🕶️", "books": "📚", "camera": "📷", "clock": "🕰️", "lamp": "💡",
+    "board games": "🎲", "pictures": "🖼️", "bike": "🚲", "rings": "💍", "skateboard": "🛹",
+    "suitcase": "🧳", "tennis racket": "🎾", "umbrella": "☂️", "necklace": "📿", "phone charger": "🔌",
+    "gloves": "🧤", "wallet": "👛", "earrings": "💎", "scarf": "🧣", "sweater": "🧶", "handbag": "👜",
+    "driving licence": "🪪", "cap": "🧢", "purse": "👝", "hairbrush": "💇", "make-up": "💄", "notebook": "📓",
+    "shop": "🏪", "market": "🛒", "supermarket": "🛒"
   };
+
+  // ===== YouTube shortcuts (not stored in the database) =====
+  // Add one line per video. "unit" is the unit number. "url" can be the full link.
+  const EMBEDS = [
+    // { unit: 5, title: "Song name", url: "https://youtu.be/VIDEO_ID" },
+  ];
+
+  function ytId(s) {
+    const m = String(s).match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : String(s).trim();
+  }
 
   // ===== Units =====
   const UNITS = [
@@ -557,6 +578,242 @@
         { title: "Your childhood and a bad day", lines: ["What did you do when you were a child?", "Talk about a bad day: When? Where? What?"], tip: "Use the past simple." },
         { title: "Free time", lines: ["What do you do in your free time?", "Where do you spend your free time?", "Who do you spend your free time with?"], tip: "Use the present simple." }
       ]
+    },
+    {
+      title: "Unit 8: Where Are the People?",
+      sub: "Verb to be (positive, negative, questions), countries and nationalities",
+      vocab: [
+        { en: "Egypt – Egyptian", group: "Countries and nationalities" },
+        { en: "Greece – Greek", group: "Countries and nationalities" },
+        { en: "China – Chinese", group: "Countries and nationalities" },
+        { en: "Japan – Japanese", group: "Countries and nationalities" },
+        { en: "India – Indian", group: "Countries and nationalities" },
+        { en: "Korea – Korean", group: "Countries and nationalities" },
+        { en: "Germany – German", group: "Countries and nationalities" },
+        { en: "Poland – Polish", group: "Countries and nationalities" },
+        { en: "Lebanon – Lebanese", group: "Countries and nationalities" },
+        { en: "Russia – Russian", group: "Countries and nationalities" },
+        { en: "Brazil – Brazilian", group: "Countries and nationalities" },
+        { en: "Turkey – Turkish", group: "Countries and nationalities" },
+        { en: "Mexico – Mexican", group: "Countries and nationalities" },
+        { en: "Spain – Spanish", group: "Countries and nationalities" },
+        { en: "Canada – Canadian", group: "Countries and nationalities" },
+        { en: "The UK – British", group: "Countries and nationalities" },
+        { en: "Australia – Australian", group: "Countries and nationalities" },
+        { en: "Europe", group: "Continents" },
+        { en: "Asia", group: "Continents" },
+        { en: "Africa", group: "Continents" },
+        { en: "North America", group: "Continents" },
+        { en: "South America", group: "Continents" }
+      ],
+      grammar: `
+        <div class="card">
+          <h3>Verb to be: positive</h3>
+          <table>
+            <tr><th>Subject</th><th>Verb to be</th><th>Example</th></tr>
+            <tr><td>I</td><td>am</td><td>I am a teacher.</td></tr>
+            <tr><td>you / we / they</td><td>are</td><td>You are at school.</td></tr>
+            <tr><td>he / she / it</td><td>is</td><td>She is a doctor.</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Verb to be: negative</h3>
+          <table>
+            <tr><th>Subject</th><th>Verb to be + not</th><th>Example</th></tr>
+            <tr><td>I</td><td>am not</td><td>I am not a teacher.</td></tr>
+            <tr><td>you / we / they</td><td>are not</td><td>You are not at school.</td></tr>
+            <tr><td>he / she / it</td><td>is not</td><td>She is not a doctor.</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Verb to be: questions</h3>
+          <p>Am / Is / Are + subject + noun or adjective?</p>
+          <p>Are you a teacher? / Is he Polish? / Am I Egyptian?</p>
+          <p>Wh-word + am / is / are + subject + noun or adjective?</p>
+          <p>What is your second name? / Why are you at school?</p>
+        </div>
+        <div class="card">
+          <h3>Nationalities</h3>
+          <p>Use the suffixes to make the nationality: -ish, -ian, -ese, -an, -ic, -i, -n</p>
+          <p class="tip">Greece → Greek, Egypt → Egyptian, Japan → Japanese, Spain → Spanish.</p>
+        </div>
+      `,
+      exercises: [
+        { type: "choose", q: "She ___ a doctor.", options: ["is", "are"], answer: "is" },
+        { type: "fill", q: "We ___ (not / be) at school today.", answer: ["aren't", "are not"] },
+        { type: "choose", q: "___ you a teacher?", options: ["Are", "Is"], answer: "Are" },
+        { type: "fill", q: "Where ___ she from? (be)", answer: ["is"] },
+        { type: "choose", q: "I ___ Egyptian.", options: ["am", "is"], answer: "am" },
+        { type: "fill", q: "___ he Polish? (be)", answer: ["is"] },
+        { type: "choose", q: "What ___ your second name?", options: ["is", "are"], answer: "is" },
+        { type: "fill", q: "A person from Spain is ___.", answer: ["spanish"] },
+        { type: "choose", q: "Are they Canadian? - No, they ___.", options: ["aren't", "isn't"], answer: "aren't" },
+        { type: "fill", q: "The nationality of people from Greece is ___.", answer: ["greek"] }
+      ],
+      speaking: [
+        { title: "People at your school or work", lines: ["What is their name?", "What is their job?", "How old are they?", "Are they nice, kind, or funny?", "Do you like them? Why or why not?"], tip: "Talk about 2 or 3 people. Work in pairs." },
+        { title: "Your country and nationality", lines: ["Where are you from?", "What country do you live in?", "Do you know anyone from another country?", "What countries do you want to visit?", "Is your family from the same country as you?", "Can you name 3 countries and their nationalities?"], tip: "Example: Japan – Japanese." },
+        { title: "How can I ask?", lines: ["Choose 5 people and ask about their country and nationality."], tip: "Write the questions first, then ask your partner." }
+      ]
+    },
+    {
+      title: "Unit 9: Family and Possessions",
+      sub: "Family words, possessive 's and s', possessive adjectives, whose, plural nouns",
+      vocab: [
+        { en: "grandparents", group: "Family" },
+        { en: "parents", group: "Family" },
+        { en: "siblings", group: "Family" },
+        { en: "nephew", group: "Family" },
+        { en: "niece", group: "Family" },
+        { en: "uncle", group: "Family" },
+        { en: "aunt", group: "Family" },
+        { en: "cousin", group: "Family" },
+        { en: "single", group: "Family" },
+        { en: "married", group: "Family" },
+        { en: "divorced", group: "Family" },
+        { en: "hair", group: "Things we wear and have" },
+        { en: "watch", group: "Things we wear and have" },
+        { en: "glasses", group: "Things we wear and have" },
+        { en: "dress", group: "Things we wear and have" },
+        { en: "bracelet", group: "Things we wear and have" },
+        { en: "sweatshirt", group: "Things we wear and have" },
+        { en: "hands", group: "Things we wear and have" },
+        { en: "face mask", group: "Things we wear and have" }
+      ],
+      grammar: `
+        <div class="card">
+          <h3>Family relationships</h3>
+          <p>Grandfather + grandmother = grandparents. Father + mother = parents. Brother + sister = siblings.</p>
+          <p>Uncle, aunt, cousin, nephew, niece. Single, married, divorced.</p>
+        </div>
+        <div class="card">
+          <h3>Possessive 's and s'</h3>
+          <table>
+            <tr><th>Type</th><th>Rule</th><th>Example</th></tr>
+            <tr><td>Singular noun (one person or thing)</td><td>add 's</td><td>Lily's bag, the girl's hair</td></tr>
+            <tr><td>Plural noun (more than one)</td><td>add ' only</td><td>the students' books, the bags' colour</td></tr>
+            <tr><td>Irregular plural</td><td>add 's</td><td>children's toys, women's bag, men's hair</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Possessive adjectives</h3>
+          <table>
+            <tr><th>Subject</th><th>Possessive adjective</th><th>Example</th></tr>
+            <tr><td>I</td><td>my</td><td>This is my book.</td></tr>
+            <tr><td>you</td><td>your</td><td>Is this your phone?</td></tr>
+            <tr><td>he / she / it</td><td>his / her / its</td><td>His car is blue. Her dog is friendly. Its tail is long.</td></tr>
+            <tr><td>we</td><td>our</td><td>This is our class.</td></tr>
+            <tr><td>they</td><td>their</td><td>Their garden is beautiful.</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Whose</h3>
+          <p>Whose + noun + to be + this / that / these / those?</p>
+          <p>Whose house is this? – This is her house.</p>
+          <p>Whose cat is this? – It's Mary's cat.</p>
+        </div>
+      `,
+      exercises: [
+        { type: "choose", q: "This is ___ book. (I)", options: ["my", "mine"], answer: "my" },
+        { type: "fill", q: "She has a dog. ___ dog is friendly. (she)", answer: ["her"] },
+        { type: "fill", q: "The children ___ toys are new. (children)", answer: ["children's"] },
+        { type: "choose", q: "___ bag is this? It's Mary's.", options: ["Whose", "Who"], answer: "Whose" },
+        { type: "fill", q: "The cat is small. ___ tail is long. (it)", answer: ["its"] },
+        { type: "fill", q: "My parents have a garden. ___ garden is beautiful. (they)", answer: ["their"] },
+        { type: "choose", q: "We live in a big house. ___ house is near the park. (we)", options: ["Our", "Ours"], answer: "Our" },
+        { type: "fill", q: "The men's hair is long. ___ hair is grey. (men)", answer: ["their", "his"] },
+        { type: "choose", q: "Lily has a bag. This is ___ bag.", options: ["Lily's", "Lilys"], answer: "Lily's" },
+        { type: "fill", q: "The students' books are on the desk. ___ books are new. (they)", answer: ["their"] }
+      ],
+      speaking: [
+        { title: "Your family", lines: ["Do you have a big or a small family? How many people?", "How many brothers and sisters do you have?", "How many uncles, aunts, and cousins do you have?", "When do you meet them? Who is your favourite? Why?"], tip: "Use the family words from this unit." },
+        { title: "Describe a family member", lines: ["Who are they in your family?", "How old are they?", "Where are they from?", "What things do they have? This is his watch."], tip: "Choose a photo on your mobile and describe the person." },
+        { title: "Your friends' things", lines: ["Look around you and talk about your friends' things.", "This is Ahmed's phone.", "Whose shoes are these? These are their shoes."], tip: "Make 7 sentences." }
+      ]
+    },
+    {
+      title: "Unit 10: Shopping and Have Got",
+      sub: "Shop and object words, have got / has got (positive, negative, questions), this / that / these / those",
+      vocab: [
+        { en: "shop", group: "Places" },
+        { en: "market", group: "Places" },
+        { en: "supermarket", group: "Places" },
+        { en: "laptop", group: "Objects" },
+        { en: "sunglasses", group: "Objects" },
+        { en: "books", group: "Objects" },
+        { en: "camera", group: "Objects" },
+        { en: "clock", group: "Objects" },
+        { en: "lamp", group: "Objects" },
+        { en: "board games", group: "Objects" },
+        { en: "pictures", group: "Objects" },
+        { en: "bike", group: "Objects" },
+        { en: "rings", group: "Objects" },
+        { en: "skateboard", group: "Objects" },
+        { en: "suitcase", group: "Objects" },
+        { en: "tennis racket", group: "Objects" },
+        { en: "umbrella", group: "Objects" },
+        { en: "necklace", group: "Objects" },
+        { en: "phone charger", group: "Objects" },
+        { en: "gloves", group: "Objects" },
+        { en: "wallet", group: "Objects" },
+        { en: "earrings", group: "Objects" },
+        { en: "scarf", group: "Objects" },
+        { en: "sweater", group: "Objects" },
+        { en: "handbag", group: "Objects" },
+        { en: "driving licence", group: "Objects" },
+        { en: "cap", group: "Objects" },
+        { en: "purse", group: "Objects" },
+        { en: "hairbrush", group: "Objects" },
+        { en: "make-up", group: "Objects" },
+        { en: "notebook", group: "Objects" }
+      ],
+      grammar: `
+        <div class="card">
+          <h3>Have got: positive</h3>
+          <table>
+            <tr><th>Subject</th><th>Have got</th><th>Example</th></tr>
+            <tr><td>I / you / we / they</td><td>have got (I've got, they've got)</td><td>I've got a phone.</td></tr>
+            <tr><td>he / she / it</td><td>has got (he's got, she's got)</td><td>She's got a car.</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Have got: negative</h3>
+          <p>I / you / we / they: haven't got. He / she / it: hasn't got.</p>
+          <p>She hasn't got a car. They haven't got a bike.</p>
+        </div>
+        <div class="card">
+          <h3>Have got: questions</h3>
+          <p>Have / Has + subject + got + object?</p>
+          <p>Have they got a car? Yes, they have. / No, they haven't.</p>
+          <p>Has she got a laptop? Yes, she has. / No, she hasn't.</p>
+        </div>
+        <div class="card">
+          <h3>This, that, these, those</h3>
+          <table>
+            <tr><th></th><th>Singular</th><th>Plural</th></tr>
+            <tr><td>Near</td><td>this</td><td>these</td></tr>
+            <tr><td>Far</td><td>that</td><td>those</td></tr>
+          </table>
+        </div>
+      `,
+      exercises: [
+        { type: "choose", q: "I ___ got a phone.", options: ["have", "has"], answer: "have" },
+        { type: "fill", q: "She ___ (not / have) got a car.", answer: ["hasn't got", "has not got"] },
+        { type: "choose", q: "___ they got a bike?", options: ["Have", "Has"], answer: "Have" },
+        { type: "fill", q: "Tia ___ got a driving licence. (has)", answer: ["has"] },
+        { type: "choose", q: "___ shoes are new. (near)", options: ["These", "This"], answer: "These" },
+        { type: "choose", q: "Is ___ your bag over there? (far)", options: ["that", "this"], answer: "that" },
+        { type: "fill", q: "They haven't ___ a car. (got)", answer: ["got"] },
+        { type: "choose", q: "___ are my keys. (near)", options: ["These", "This"], answer: "These" },
+        { type: "fill", q: "Has he ___ a scarf? (got)", answer: ["got"] },
+        { type: "choose", q: "Those / This: ___ umbrella is over there. (far)", options: ["That", "This"], answer: "That" }
+      ],
+      speaking: [
+        { title: "Objects you have got", lines: ["Talk about 7 objects you have got.", "Talk about 7 objects your friend has got."], tip: "Use I've got / he's got. Use hasn't got / haven't got for things you don't have." },
+        { title: "Things you always take", lines: ["Work or school", "A birthday party", "On holiday", "Everywhere (in your bag)"], tip: "Say which 3 things you take to each place and why." },
+        { title: "Special objects", lines: ["Think of 3 special objects you have.", "Write 2 adjectives to describe them.", "Explain why they are special."], tip: "Example: My watch is old and important because my father gave it to me." },
+        { title: "At the shop", lines: ["Is it a shop, a market, or a supermarket?", "What can you see in detail?", "Guess the prices of the things.", "Do you want to buy anything here?", "Are the objects new or old?"], tip: "Use this / that / these / those." }
+      ]
     }
   ];
 
@@ -714,6 +971,30 @@
       "He was tired after work, so he went to bed early last night.",
       "The students weren't ready for the test, but they studied hard all week.",
       "Where do you usually spend your free time with your friends?"
+    ],
+    [
+      "Where are the people from? They are from Egypt, but their grandparents are from Greece.",
+      "I am a teacher, and my brother is a doctor in a big hospital in Cairo.",
+      "Are you interested in art? Yes, I am, and I love visiting museums on Fridays.",
+      "Is it Friday today? No, it isn't. It is Thursday, and tomorrow is a holiday.",
+      "My best friend is Canadian, and she lives in Toronto with her family.",
+      "What is your second name, and why are you at school so early today?"
+    ],
+    [
+      "This is my brother's bike, and that is our neighbour's car in front of the house.",
+      "The children's toys are on the table, but the men's coats are in the car.",
+      "My parents have a garden, and their garden is beautiful in the spring.",
+      "Whose bag is this? It is Mary's bag, and her phone is inside it.",
+      "She has two cousins, and she often visits their house on Saturdays.",
+      "The cat is small, but its tail is very long and its eyes are green."
+    ],
+    [
+      "I've got a new laptop, but my sister hasn't got a computer at home.",
+      "Have they got a car? No, they haven't, but they have got two bikes.",
+      "These gloves are warm, and those scarves are on the shelf near the window.",
+      "She has got a driving licence, but she doesn't have a car yet.",
+      "This umbrella is mine, and that wallet belongs to my brother.",
+      "We have got a big family, and we have got many uncles, aunts, and cousins."
     ]
   ];
 
@@ -723,6 +1004,8 @@
   // ===== State =====
   let unitIndex = 0;
   let tabName = "words";
+  let view = "units";
+  let YT_VIDEOS = [];
   const TABS = [
     { id: "words", label: "Words" },
     { id: "grammar", label: "Grammar" },
@@ -756,6 +1039,29 @@
   }
   if ("speechSynthesis" in window) {
     speechSynthesis.onvoiceschanged = () => { cachedVoice = null; };
+  }
+
+  // صوت البطة: بيشغل duck.mp3 لو موجود جنب الصفحة، ولو مش موجود بيعمل صوت بديل
+  function synthQuack() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "sawtooth";
+      o.frequency.setValueAtTime(620, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(260, ctx.currentTime + 0.25);
+      g.gain.setValueAtTime(0.4, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start();
+      o.stop(ctx.currentTime + 0.3);
+    } catch (e) {}
+  }
+
+  function playDuck() {
+    const a = new Audio("duck.mp3");
+    a.play().catch(() => synthQuack());
   }
 
   function cleanForSpeech(t) {
@@ -837,7 +1143,11 @@
       sbFetch("sentences?select=*&order=position.asc,id.asc"),
       sbFetch("words?select=*&order=id.asc")
     ]);
-    if (sents && sents.length) ALL_DICT = DICTATION.flat().concat(sents.map(r => r.en));
+    const vids = await sbFetch("videos?select=*&order=created_at.asc");
+    YT_VIDEOS = vids || [];
+    const tLines = YT_VIDEOS.flatMap(v => parseTranscript(v.transcript).map(s => s.text));
+    const extra = (sents || []).map(r => r.en).concat(tLines);
+    if (extra.length) ALL_DICT = DICTATION.flat().concat(extra);
     if (words) {
       words.forEach(w => {
         const idx = Math.min(Math.max(0, (w.unit || 1) - 1), UNITS.length - 1);
@@ -910,6 +1220,7 @@
     ).join("");
     document.querySelectorAll("#unitNav button").forEach(b => b.onclick = () => {
       unitIndex = Number(b.dataset.u);
+      view = "units";
       renderAll();
     });
     document.getElementById("tabNav").innerHTML = TABS.map(t =>
@@ -917,12 +1228,28 @@
     ).join("");
     document.querySelectorAll("#tabNav button").forEach(b => b.onclick = () => {
       tabName = b.dataset.t;
+      view = "units";
       renderAll();
     });
   }
 
   // ===== Words =====
+  function renderEmbeds(unitNo) {
+    return EMBEDS.filter(e => e.unit === unitNo).map(e => `
+      <div class="card">
+        <h3>🎵 ${escapeText(e.title)}</h3>
+        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px">
+          <iframe src="https://www.youtube.com/embed/${ytId(e.url)}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>`).join("");
+  }
+
   function renderWords(u) {
+    const unitNo = UNITS.indexOf(u) + 1;
+    return renderEmbeds(unitNo) + renderWordsCards(u);
+  }
+
+  function renderWordsCards(u) {
     const groups = [...new Set(u.vocab.map(v => v.group))];
     return groups.map(g => `
       <div class="card">
@@ -1178,6 +1505,7 @@
       saveDict();
 
       if (wrong) {
+        playDuck();
         speakWordAt(dPos);
         dFlash = dPos;
         clearTimeout(dFlashTimer);
@@ -1290,10 +1618,238 @@
       '</div>';
   }
 
+  // ===== YouTube view =====
+  function renderYouTubeOld() {
+    if (!YT_VIDEOS.length) return '<div class="card"><p class="tip">No videos yet.</p></div>';
+    return YT_VIDEOS.map(v => {
+      const lines = String(v.transcript || "").split("\n").map(s => s.trim()).filter(Boolean);
+      return `
+        <div class="card">
+          <h3>🎬 ${escapeText(v.title)}</h3>
+          <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-bottom:12px">
+            <iframe src="https://www.youtube.com/embed/${ytId(v.url)}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          ${lines.map(s => `
+            <div class="vocab-item" style="margin-bottom:6px">
+              <button class="speak" data-say="${escapeText(s)}">🔊</button>
+              <span>${escapeText(s)}</span>
+            </div>`).join("")}
+        </div>`;
+    }).join("");
+  }
+
+  function wireYouTubeOld() {
+    document.querySelectorAll("#main .speak[data-say]").forEach(b => b.onclick = () => speak(b.dataset.say));
+    document.querySelectorAll("#main [data-dismiss]").forEach(b => b.onclick = () => {
+      dismissMessage(Number(b.dataset.dismiss));
+      renderAll();
+    });
+  }
+
+  // ===== YouTube practice (video stops at the end of each sentence until it is typed) =====
+  let ytPlayer = null, ytTick = null, ytWaiting = false, ytSegDone = false, ytPractice = null;
+
+  // Transcript format, one line per sentence:  0:12 | I won't lie to you.
+  // (seconds also work:  12 | I won't lie to you.)  Each sentence ends where the next one starts.
+  function parseTranscript(text) {
+    const rows = String(text || "").split("\n").map(l => l.trim()).filter(Boolean);
+    const out = [];
+    rows.forEach(line => {
+      let start = null, t = line;
+      let m = line.match(/^(\d+):(\d+(?:\.\d+)?)\s*\|\s*(.+)$/);
+      if (m) { start = Number(m[1]) * 60 + Number(m[2]); t = m[3]; }
+      else {
+        m = line.match(/^(\d+(?:\.\d+)?)\s*\|\s*(.+)$/);
+        if (m) { start = Number(m[1]); t = m[2]; }
+      }
+      out.push({ start, text: t.trim() });
+    });
+    out.forEach((s, i) => { if (s.start == null) s.start = i ? out[i - 1].start + 4 : 0; });
+    out.forEach((s, i) => { s.end = i < out.length - 1 ? out[i + 1].start : s.start + 4; });
+    return out;
+  }
+
+  function loadYTApi(cb) {
+    if (window.YT && window.YT.Player) return cb();
+    window.onYouTubeIframeAPIReady = cb;
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(s);
+  }
+
+  function normalizeTxt(s) {
+    return String(s).toLowerCase().replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function renderYouTube() {
+    if (!YT_VIDEOS.length) return '<div class="card"><p class="tip">No videos yet.</p></div>';
+    return YT_VIDEOS.map((v, i) => {
+      const active = ytPractice && ytPractice.vi === i;
+      return `
+        <div class="card">
+          <h3>🎬 ${escapeText(v.title)}</h3>
+          ${active ? `
+            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-bottom:12px">
+              <div id="ytPlayer" style="position:absolute;top:0;left:0;width:100%;height:100%"></div>
+            </div>
+            <div id="ytPracticeUI"></div>
+            <div class="d-controls" style="margin-top:10px"><button class="d-pill" data-stop="1">Close</button></div>`
+          : `<button class="check-btn" data-practice="${i}">▶ Start practice</button>`}
+        </div>`;
+    }).join("");
+  }
+
+  function wireYouTube() {
+    document.querySelectorAll("#main [data-practice]").forEach(b => b.onclick = () => startPractice(Number(b.dataset.practice)));
+    document.querySelectorAll("#main [data-stop]").forEach(b => b.onclick = () => { stopPractice(); renderAll(); });
+    document.querySelectorAll("#main [data-dismiss]").forEach(b => b.onclick = () => {
+      dismissMessage(Number(b.dataset.dismiss));
+      renderAll();
+    });
+    if (ytPractice) mountPractice();
+  }
+
+  function startPractice(vi) {
+    const segs = parseTranscript(YT_VIDEOS[vi].transcript);
+    if (!segs.length) { alert("This video has no transcript yet."); return; }
+    stopPractice();
+    ytPractice = { vi, segs, idx: 0, typed: "" };
+    renderAll();
+  }
+
+  function stopPractice() {
+    clearInterval(ytTick);
+    ytTick = null;
+    if (ytPlayer && ytPlayer.destroy) { try { ytPlayer.destroy(); } catch (e) {} }
+    ytPlayer = null;
+    ytPractice = null;
+    ytWaiting = false;
+    ytSegDone = false;
+  }
+
+  function mountPractice() {
+    loadYTApi(() => {
+      if (!ytPractice || !document.getElementById("ytPlayer")) return;
+      ytPlayer = new YT.Player("ytPlayer", {
+        videoId: ytId(YT_VIDEOS[ytPractice.vi].url),
+        playerVars: { rel: 0, playsinline: 1 },
+        events: { onReady: () => playSeg(ytPractice.idx) }
+      });
+      clearInterval(ytTick);
+      ytTick = setInterval(tickPractice, 200);
+      renderPracticeUI();
+    });
+  }
+
+  function playSeg(i) {
+    if (!ytPractice) return;
+    const segs = ytPractice.segs;
+    if (i >= segs.length) {
+      ytPractice.idx = segs.length;
+      ytWaiting = false;
+      if (ytPlayer) ytPlayer.pauseVideo();
+      renderPracticeUI();
+      return;
+    }
+    ytPractice.idx = i;
+    ytPractice.typed = "";
+    ytWaiting = false;
+    ytSegDone = false;
+    ytPlayer.seekTo(segs[i].start, true);
+    ytPlayer.playVideo();
+    renderPracticeUI();
+  }
+
+  function replaySeg() {
+    const seg = ytPractice.segs[ytPractice.idx];
+    if (!seg || !ytPlayer) return;
+    ytWaiting = false;
+    ytPlayer.seekTo(seg.start, true);
+    ytPlayer.playVideo();
+    renderPracticeUI();
+  }
+
+  // At the end of a sentence: if it is typed, keep going; if not, pause and wait
+  function tickPractice() {
+    if (!ytPlayer || !ytPractice || !ytPlayer.getCurrentTime || ytWaiting) return;
+    const seg = ytPractice.segs[ytPractice.idx];
+    if (!seg) return;
+    const t = ytPlayer.getCurrentTime();
+    if (ytPlayer.getPlayerState() === 1 && t >= seg.end) {
+      if (ytSegDone) {
+        playSeg(ytPractice.idx + 1);
+      } else {
+        ytPlayer.pauseVideo();
+        ytWaiting = true;
+        renderPracticeUI();
+      }
+    }
+  }
+
+  function onTyping(val) {
+    const seg = ytPractice.segs[ytPractice.idx];
+    ytPractice.typed = val;
+    const target = normalizeTxt(seg.text);
+    const cur = normalizeTxt(val);
+    if (!target.startsWith(cur)) playDuck();
+    if (cur === target) {
+      ytSegDone = true;
+      if (ytWaiting) { playSeg(ytPractice.idx + 1); return; }
+    }
+    renderPracticeUI();
+  }
+
+  function renderPracticeUI() {
+    const el = document.getElementById("ytPracticeUI");
+    if (!el || !ytPractice) return;
+    const segs = ytPractice.segs;
+    const seg = segs[ytPractice.idx];
+    if (!seg) {
+      el.innerHTML = '<p class="fb ok" style="color:#4cc38a">✓ You finished this video.</p>';
+      return;
+    }
+    const words = seg.text.split(" ");
+    const status = ytSegDone ? "✓ Correct" : (ytWaiting ? "Finish the sentence to continue" : "Listen and type");
+    el.innerHTML = `
+      <div class="d-stats"><span>Sentence ${ytPractice.idx + 1} of ${segs.length}</span><span>${status}</span></div>
+      <div class="d-controls">${words.map((w, i) =>
+        `<button class="d-pill" data-word="${i}">${"_".repeat(Math.max(1, w.replace(/[^A-Za-z]/g, "").length))}</button>`
+      ).join("")}</div>
+      <input id="ytTyper" class="name-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type the sentence" value="${escapeText(ytPractice.typed)}">
+      <div class="d-controls" style="margin-top:10px">
+        <button class="d-pill" id="ytReplay">↻ Replay sentence</button>
+        <button class="d-pill" id="ytPrev">← Previous</button>
+        <button class="d-pill" id="ytSkip">Skip →</button>
+      </div>`;
+    el.querySelectorAll("[data-word]").forEach(b => b.onclick = () => {
+      speak(words[Number(b.dataset.word)].replace(/[^A-Za-z']/g, ""));
+    });
+    document.getElementById("ytReplay").onclick = replaySeg;
+    document.getElementById("ytPrev").onclick = () => { if (ytPractice.idx > 0) playSeg(ytPractice.idx - 1); };
+    document.getElementById("ytSkip").onclick = () => playSeg(ytPractice.idx + 1);
+    const inp = document.getElementById("ytTyper");
+    inp.oninput = e => onTyping(e.target.value);
+    inp.focus();
+    inp.setSelectionRange(inp.value.length, inp.value.length);
+  }
+
   // ===== Render =====
   function renderAll() {
     renderNav();
     if (!studentName) { renderNameScreen(); return; }
+
+    const unitNavEl = document.getElementById("unitNav");
+    unitNavEl.insertAdjacentHTML("beforeend", '<button class="' + (view === "youtube" ? "active" : "") + '" data-yt="1">YouTube</button>');
+    unitNavEl.querySelector("[data-yt]").onclick = () => { view = "youtube"; renderAll(); };
+
+    if (view !== "youtube") stopPractice();
+    if (view === "youtube") {
+      document.getElementById("tabNav").innerHTML = "";
+      document.getElementById("main").innerHTML = renderMessagesCard() +
+        '<div class="unit-title">YouTube</div><p class="unit-sub">Videos with their transcripts</p>' + renderYouTube();
+      wireYouTube();
+      return;
+    }
 
     const u = UNITS[unitIndex];
     const main = document.getElementById("main");
