@@ -51,6 +51,7 @@
     <button id="tabWords" class="ghost">الكلمات</button>
     <button id="tabUnits" class="ghost">الوحدات</button>
     <button id="tabAttempts" class="ghost">تفاصيل الطلاب</button>
+    <button id="tabYt" class="ghost">يوتيوب</button>
     <button id="logoutBtn" class="ghost">خروج</button>
   </div>
 
@@ -80,12 +81,32 @@
     <div id="sentencesOut"></div>
   </div>
 
+  <!-- يوتيوب -->
+  <div class="card hidden" id="secYt">
+    <h3>إضافة فيديو يوتيوب</h3>
+    <p class="err" style="color:#9a9aa6">كل سطر في الـ Transcript = جملة واحدة، وقبلها وقت بدايتها بالدقايق والثواني، زي:<br>
+      <span class="en">0:12 | I won't lie to you.</span><br>
+      <span class="en">0:16 | You are my best friend.</span><br>
+      الفيديو هيقف بعد كل جملة لحد ما الطالب يكتبها.</p>
+    <input id="ytTitle" placeholder="Title, e.g. Song or video name">
+    <input id="ytUrl" class="en" placeholder="https://youtu.be/...">
+    <textarea id="ytTranscript" class="en" placeholder="Transcript, one sentence per line:
+I won't lie to you.
+You are my best friend."></textarea>
+    <button id="addYt">أضف الفيديو</button>
+    <div class="err" id="ytErr"></div>
+    <h3 style="margin-top:18px">الفيديوهات الحالية</h3>
+    <div id="ytOut"></div>
+  </div>
+
   <!-- تفاصيل الطلاب -->
   <div class="card hidden" id="secAttempts">
     <h3>تفاصيل كل طالب</h3>
     <select id="attStudent"></select>
     <div id="attSummary" class="sub" style="margin-bottom:12px"></div>
     <div id="attOut"></div>
+    <h3 style="margin-top:18px">تمارين الوحدات اللي حلها</h3>
+    <div id="attEx"></div>
   </div>
 
   <!-- الوحدات -->
@@ -197,7 +218,7 @@ Talk about food | I like pizza ; I eat fish | Use I like..."></textarea>
   }
 
   // ===== التبويبات =====
-  const sections = { progress: "secProgress", sentences: "secSentences", messages: "secMessages", words: "secWords", units: "secUnits", attempts: "secAttempts" };
+  const sections = { progress: "secProgress", sentences: "secSentences", messages: "secMessages", words: "secWords", units: "secUnits", attempts: "secAttempts", yt: "secYt" };
   function show(name) {
     for (const k in sections) {
       document.getElementById(sections[k]).classList.toggle("hidden", k !== name);
@@ -208,6 +229,7 @@ Talk about food | I like pizza ; I eat fish | Use I like..."></textarea>
     if (name === "words") loadWords();
     if (name === "units") loadUnits();
     if (name === "attempts") loadAttempts();
+    if (name === "yt") loadYt();
   }
 
   // ===== تقدم الطلاب =====
@@ -322,6 +344,57 @@ Talk about food | I like pizza ; I eat fish | Use I like..."></textarea>
     }
   };
 
+  // ===== يوتيوب =====
+  async function loadYt() {
+    const out = document.getElementById("ytOut");
+    out.textContent = "جاري التحميل...";
+    try {
+      const rows = await api("videos?select=*&order=created_at.asc");
+      if (!rows.length) { out.textContent = "مفيش فيديوهات لسه"; return; }
+      out.innerHTML = `
+        <table>
+          <tr><th>العنوان</th><th>عدد الجمل</th><th></th></tr>
+          ${rows.map(r => `<tr>
+            <td>${escapeHtml(r.title)}</td>
+            <td>${String(r.transcript || "").split("\n").filter(s => s.trim()).length}</td>
+            <td><button class="danger" data-ydel="${r.id}">حذف</button></td>
+          </tr>`).join("")}
+        </table>`;
+      out.querySelectorAll("[data-ydel]").forEach(b => b.onclick = async () => {
+        if (!confirm("تحذف الفيديو ده؟")) return;
+        try {
+          await api("videos?id=eq." + b.dataset.ydel, { method: "DELETE", headers: { Prefer: "return=minimal" } });
+          loadYt();
+        } catch (e) { alert("مش قادر أحذف: " + e.message); }
+      });
+    } catch (e) {
+      out.textContent = "حصل خطأ: " + e.message;
+    }
+  }
+
+  document.getElementById("addYt").onclick = async () => {
+    const err = document.getElementById("ytErr");
+    err.textContent = "";
+    const title = document.getElementById("ytTitle").value.trim();
+    const url = document.getElementById("ytUrl").value.trim();
+    if (!title || !url) { err.textContent = "اكتب العنوان واللينك الأول"; return; }
+    try {
+      await api("videos", {
+        method: "POST",
+        headers: { Prefer: "return=minimal" },
+        body: JSON.stringify({
+          title,
+          url,
+          transcript: document.getElementById("ytTranscript").value
+        })
+      });
+      ["ytTitle", "ytUrl", "ytTranscript"].forEach(id => document.getElementById(id).value = "");
+      loadYt();
+    } catch (e) {
+      err.textContent = "مش قادر أضيف: " + e.message;
+    }
+  };
+
   // ===== تفاصيل الطلاب =====
   let attemptRows = [];
 
@@ -350,7 +423,11 @@ Talk about food | I like pizza ; I eat fish | Use I like..."></textarea>
     if (!row) { out.textContent = ""; sum.textContent = ""; return; }
 
     const stats = row.stats || {};
-    const keys = Object.keys(stats).map(Number).sort((a, b) => a - b);
+    const keys = Object.keys(stats).filter(k => /^\d+$/.test(k)).map(Number).sort((a, b) => a - b);
+    const exKeys = Object.keys(stats).filter(k => k.startsWith("e")).sort();
+    document.getElementById("attEx").innerHTML = exKeys.length
+      ? renderExTable(stats, exKeys)
+      : "<p class='sub'>الطالب ما حلش تمارين الوحدات لسه</p>";
     const done = keys.filter(k => stats[k].done).length;
     const wrongTotal = keys.reduce((a, k) => a + (stats[k].w || 0), 0);
     const startsTotal = keys.reduce((a, k) => a + (stats[k].tries || 0), 0);
@@ -372,6 +449,25 @@ Talk about food | I like pizza ; I eat fish | Use I like..."></textarea>
             <td>${s.tries || 0}</td>
             <td class="bad">${s.w || 0}</td>
             <td>${wrongs || "-"}</td>
+          </tr>`;
+        }).join("")}
+      </table>`;
+  }
+
+  function renderExTable(stats, exKeys) {
+    const okCount = exKeys.filter(k => stats[k].ok).length;
+    return `
+      <p class="sub">صح: ${okCount} من ${exKeys.length}</p>
+      <table>
+        <tr><th>الوحدة</th><th>السؤال</th><th>إجابة الطالب</th><th>الإجابة الصح</th><th>النتيجة</th></tr>
+        ${exKeys.map(k => {
+          const s = stats[k];
+          return `<tr>
+            <td>${s.unit}</td>
+            <td class="en">${escapeHtml(s.q || "")}</td>
+            <td class="en">${escapeHtml(s.typed || "")}</td>
+            <td class="en">${escapeHtml(s.answer || "")}</td>
+            <td>${s.ok ? '<span class="ok">✓ صح</span>' : '<span class="bad">✗ غلط</span>'}</td>
           </tr>`;
         }).join("")}
       </table>`;
@@ -525,6 +621,7 @@ Talk about food | I like pizza ; I eat fish | Use I like..."></textarea>
   document.getElementById("tabWords").onclick = () => show("words");
   document.getElementById("tabUnits").onclick = () => show("units");
   document.getElementById("tabAttempts").onclick = () => show("attempts");
+  document.getElementById("tabYt").onclick = () => show("yt");
 </script>
 </body>
 </html>
