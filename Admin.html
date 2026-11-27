@@ -93,6 +93,16 @@
     <textarea id="ytTranscript" class="en" placeholder="Transcript, one sentence per line:
 I won't lie to you.
 You are my best friend."></textarea>
+    <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin:10px 0">
+      <div id="ytAdmPlayer" style="position:absolute;top:0;left:0;width:100%;height:100%"></div>
+    </div>
+    <div class="err" id="ytPlayerErr"></div>
+    <button id="ytLoadPlayer" class="ghost">شغّل الفيديو</button>
+    <button id="ytToLines" class="ghost">حوّل الكلام لجدول</button>
+    <p class="err" style="color:#9a9aa6">في الجدول: زرار ⏱ يحط الوقت الحالي للفيديو في السطر. عشان توقف الجملة، اضغط ⏱ على بداية الجملة اللي بعدها. زرار ▶ يشغّل من وقت السطر.</p>
+    <div id="ytLines"></div>
+    <button id="ytApplyLines" class="ghost">طبّق الجدول على الكلام</button>
+    <button id="ytCancelEdit" class="ghost hidden">إلغاء التعديل</button>
     <button id="addYt">أضف الفيديو</button>
     <div class="err" id="ytErr"></div>
     <h3 style="margin-top:18px">الفيديوهات الحالية</h3>
@@ -350,6 +360,7 @@ Talk about food | I like pizza ; I eat fish | Use I like..."></textarea>
     out.textContent = "جاري التحميل...";
     try {
       const rows = await api("videos?select=*&order=created_at.asc");
+      ytRowsCache = rows;
       if (!rows.length) { out.textContent = "مفيش فيديوهات لسه"; return; }
       out.innerHTML = `
         <table>
@@ -357,7 +368,7 @@ Talk about food | I like pizza ; I eat fish | Use I like..."></textarea>
           ${rows.map(r => `<tr>
             <td>${escapeHtml(r.title)}</td>
             <td>${String(r.transcript || "").split("\n").filter(s => s.trim()).length}</td>
-            <td><button class="danger" data-ydel="${r.id}">حذف</button></td>
+            <td><button class="ghost" data-yedit="${r.id}">تعديل</button> <button class="danger" data-ydel="${r.id}">حذف</button></td>
           </tr>`).join("")}
         </table>`;
       out.querySelectorAll("[data-ydel]").forEach(b => b.onclick = async () => {
@@ -372,7 +383,7 @@ Talk about food | I like pizza ; I eat fish | Use I like..."></textarea>
     }
   }
 
-  document.getElementById("addYt").onclick = async () => {
+  const addYtOld = async () => {
     const err = document.getElementById("ytErr");
     err.textContent = "";
     const title = document.getElementById("ytTitle").value.trim();
@@ -394,6 +405,143 @@ Talk about food | I like pizza ; I eat fish | Use I like..."></textarea>
       err.textContent = "مش قادر أضيف: " + e.message;
     }
   };
+
+  // ===== محرر الفيديو (الوقت لكل جملة) =====
+  let ytRowsCache = [];
+  let ytEditId = null;
+  let admPlayer = null;
+
+  function ytIdAdm(s) {
+    const m = String(s).match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : String(s).trim();
+  }
+  function fmtTime(sec) {
+    const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return m + ":" + String(s).padStart(2, "0");
+  }
+  function parseTime(t) {
+    const m = String(t).trim().match(/^(\d+):(\d+(?:\.\d+)?)$/);
+    if (m) return Number(m[1]) * 60 + Number(m[2]);
+    const n = Number(t);
+    return isNaN(n) ? 0 : n;
+  }
+  function loadYTApiAdm(cb) {
+    if (window.YT && window.YT.Player) return cb();
+    window.onYouTubeIframeAPIReady = cb;
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(s);
+  }
+
+  function loadAdmPlayer() {
+    const url = document.getElementById("ytUrl").value.trim();
+    const err = document.getElementById("ytPlayerErr");
+    err.textContent = "";
+    if (!url) { err.textContent = "اكتب اللينك الأول"; return; }
+    loadYTApiAdm(() => {
+      if (admPlayer && admPlayer.destroy) { try { admPlayer.destroy(); } catch (e) {} }
+      admPlayer = new YT.Player("ytAdmPlayer", { videoId: ytIdAdm(url), playerVars: { rel: 0, playsinline: 1 } });
+    });
+  }
+
+  function linesFromTranscript() {
+    const text = document.getElementById("ytTranscript").value;
+    return text.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
+      const m = l.match(/^(\d+:\d+(?:\.\d+)?|\d+(?:\.\d+)?)\s*\|\s*(.+)$/);
+      return m ? { time: m[1], text: m[2] } : { time: "0:00", text: l };
+    });
+  }
+
+  function renderYtLines(lines) {
+    const box = document.getElementById("ytLines");
+    if (!lines.length) { box.innerHTML = ""; return; }
+    box.innerHTML = lines.map((l, i) => `
+      <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px">
+        <input class="ytTime" value="${escapeHtml(l.time)}" style="width:90px;direction:ltr">
+        <input class="ytText en" value="${escapeHtml(l.text)}" style="flex:1">
+        <button class="ghost" data-set="${i}" title="حط الوقت الحالي">⏱</button>
+        <button class="ghost" data-play="${i}" title="شغّل من هنا">▶</button>
+      </div>`).join("");
+    box.querySelectorAll("[data-set]").forEach(b => b.onclick = () => {
+      if (!admPlayer || !admPlayer.getCurrentTime) return;
+      const row = box.querySelectorAll(".ytTime")[Number(b.dataset.set)];
+      row.value = fmtTime(admPlayer.getCurrentTime());
+    });
+    box.querySelectorAll("[data-play]").forEach(b => b.onclick = () => {
+      if (!admPlayer || !admPlayer.seekTo) return;
+      const t = parseTime(box.querySelectorAll(".ytTime")[Number(b.dataset.play)].value);
+      admPlayer.seekTo(t, true);
+      admPlayer.playVideo();
+    });
+  }
+
+  function applyLinesToTranscript() {
+    const rows = document.querySelectorAll("#ytLines > div");
+    const out = [];
+    rows.forEach(r => {
+      const t = r.querySelector(".ytTime").value.trim();
+      const x = r.querySelector(".ytText").value.trim();
+      if (x) out.push(t + " | " + x);
+    });
+    document.getElementById("ytTranscript").value = out.join("\n");
+  }
+
+  function setEditMode(on) {
+    document.getElementById("ytCancelEdit").classList.toggle("hidden", !on);
+    document.getElementById("addYt").textContent = on ? "احفظ التعديل" : "أضف الفيديو";
+  }
+
+  function editYt(id) {
+    const v = ytRowsCache.find(r => String(r.id) === String(id));
+    if (!v) return;
+    ytEditId = v.id;
+    document.getElementById("ytTitle").value = v.title;
+    document.getElementById("ytUrl").value = v.url;
+    document.getElementById("ytTranscript").value = v.transcript || "";
+    setEditMode(true);
+    renderYtLines(linesFromTranscript());
+    loadAdmPlayer();
+    document.getElementById("secYt").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function cancelEdit() {
+    ytEditId = null;
+    ["ytTitle", "ytUrl", "ytTranscript"].forEach(id => document.getElementById(id).value = "");
+    document.getElementById("ytLines").innerHTML = "";
+    setEditMode(false);
+  }
+
+  document.getElementById("ytLoadPlayer").onclick = loadAdmPlayer;
+  document.getElementById("ytToLines").onclick = () => renderYtLines(linesFromTranscript());
+  document.getElementById("ytApplyLines").onclick = applyLinesToTranscript;
+  document.getElementById("ytCancelEdit").onclick = cancelEdit;
+  document.getElementById("ytOut").addEventListener("click", e => {
+    const b = e.target.closest("[data-yedit]");
+    if (b) editYt(b.dataset.yedit);
+  });
+
+  // حفظ فيديو جديد أو تعديل فيديو موجود
+  async function saveYt() {
+    const err = document.getElementById("ytErr");
+    err.textContent = "";
+    const title = document.getElementById("ytTitle").value.trim();
+    const url = document.getElementById("ytUrl").value.trim();
+    if (!title || !url) { err.textContent = "اكتب العنوان واللينك الأول"; return; }
+    applyLinesToTranscript();
+    const body = JSON.stringify({ title, url, transcript: document.getElementById("ytTranscript").value });
+    try {
+      if (ytEditId) {
+        await api("videos?id=eq." + ytEditId, { method: "PATCH", headers: { Prefer: "return=minimal" }, body });
+      } else {
+        await api("videos", { method: "POST", headers: { Prefer: "return=minimal" }, body });
+      }
+      cancelEdit();
+      loadYt();
+    } catch (e) {
+      err.textContent = "مش قادر أحفظ: " + e.message;
+    }
+  }
+  document.getElementById("addYt").onclick = saveYt;
 
   // ===== تفاصيل الطلاب =====
   let attemptRows = [];
